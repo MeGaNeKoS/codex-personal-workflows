@@ -6,6 +6,7 @@ Use this branch for frontend product design, UI implementation, responsive behav
 
 | Changed concern | Load |
 | --- | --- |
+| Starting a new frontend, or adding a top-level folder | [Project Layout](../../project-layout.md) and [Ownership And Dependencies](./ownership-and-dependencies.md) |
 | Owner selection, allowed dependency direction | [Ownership And Dependencies](./ownership-and-dependencies.md) |
 | Import checks, exceptions, forbidden edges | [Dependency Enforcement](./dependency-enforcement.md) |
 | Trust or representation crossing, decoding external data | [Boundaries](./boundaries.md) |
@@ -20,6 +21,7 @@ Use this branch for frontend product design, UI implementation, responsive behav
 | Layout structure, sizing, density, responsive composition | [Visual Quality](./visual-quality.md) |
 | Controls, color semantics, focus, dialogs, app shell | [Accessibility](./accessibility-diagnostics.md) |
 | Test responsibility or verification seam | [Testing](./testing.md) |
+| A screen, a client of an outside system, or work started alongside its caller is added or changed; writing its brief; reviewing it | [What Breaks](../../what-breaks.md) |
 
 Reported problems, before editing:
 

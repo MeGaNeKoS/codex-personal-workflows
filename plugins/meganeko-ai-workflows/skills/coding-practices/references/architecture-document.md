@@ -1,6 +1,6 @@
 # Architecture Document
 
-Load when writing or changing a project's architecture document. It owns the document's format. Who decides a change to it is in [Core Practices](./core.md). For a new backend, **also load** [Backend Project Layout](./areas/backend/project-layout.md) before choosing modules: its layers give the modules, and its import column the dependencies.
+Load when writing or changing a project's architecture document. It owns the document's format. Who decides a change to it is in [Core Practices](./core.md). For a new project, **also load** [Project Layout](./project-layout.md) and the layout its area branch owns before choosing modules. For a backend that is [Backend Project Layout](./areas/backend/project-layout.md): its layers give the modules, and its import column the dependencies.
 
 The document is `ARCHITECTURE.md` at the project root, unless the project's instructions name another file. It is a map of the repository as it is now: no history, no argument for a decision, no plan. It stays short enough to read before the first change in a session, so a module is one table row, never a section of prose.
 

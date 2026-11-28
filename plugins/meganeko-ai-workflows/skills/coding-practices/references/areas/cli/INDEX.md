@@ -22,10 +22,12 @@ Apply the guidance by responsibility. A 200 line tool does not get a service's l
 
 ## Layout
 
-For a small tool, one package or module with one file per responsibility above, named for the responsibility (`limits`, `glob`, `target`), is enough. Add a directory only when a second group of files forms that changes together. Match the repository when it already chose a layout.
+For a small tool, one package or module with one file per responsibility above, named for the responsibility (`limits`, `glob`, `target`), is enough. Add a directory only when a second group of files forms that changes together. Match the repository when it already chose a layout. [Project Layout](../../project-layout.md) owns what holds for the folders of every project.
 
 ## Tests
 
 Test rules directly, values in and values out. Test the whole program through the run function, with in-memory streams and a temporary directory. Process level tests are for the entry point's wiring only: argument parsing and exit codes.
+
+**Also load:** [What Breaks](../../what-breaks.md) when the change adds or changes a command, a client of an outside system, or text built for another parser.
 
 Combine this branch with the active language branch.

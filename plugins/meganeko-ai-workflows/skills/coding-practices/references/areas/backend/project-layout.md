@@ -2,6 +2,8 @@
 
 Load when starting a new backend, adding a top-level folder or a context, or deciding which folder a new file goes in. It owns how a backend's responsibilities become folders, in any language. An existing repository that already chose a layout keeps it.
 
+**Also load:** [Project Layout](../../project-layout.md), which owns what holds for the folders of every project.
+
 ## Layers At The Top, Contexts Inside
 
 The top-level code folders are the layers. Inside a layer, each context gets one folder. A context is a part of the product with its own rules.
@@ -22,16 +24,13 @@ Two context folders of one layer never import each other, except under `services
 
 A reader finds a behavior by its layer and its context: the answer is the path.
 
-A new context is an architecture decision: ask. Once decided, it is a folder of that name in each layer that needs one. A folder that holds no product code, such as migrations or end to end tests, sits beside the layers. Any other new top-level folder is a decision too.
+A new context is an architecture decision: ask. Once decided, it is a folder of that name in each layer that needs one.
 
 ## The Language's Habit Does Not Replace It
 
-Where a language community's habitual project skeleton differs from this layout, this layout wins.
-
-- A folder the language needs stays, such as the source root a build expects or the package that names the imports, and the layers sit directly inside it.
-- A folder that is only habit is not created: a wrapper that hides the layers, a catch-all source folder the build does not need, or a folder whose only job is to stop other projects importing code that nothing imports (`internal/` in Go is one).
+Where a language community's habitual project skeleton differs from this layout, this layout wins: the layers sit directly inside whatever folder the language needs, and a folder that is only habit, such as `internal/` in Go, is not created. [Project Layout](../../project-layout.md) owns the rule.
 
 ## What Not To Create
 
 - A folder per domain that holds every layer.
-- A shared folder for types, such as `models`, `dto`, or `entities`. A product type lives in its context under `services`; a request or response shape lives with its transport.
+- A shared folder for types. A product type lives in its context under `services`; a request or response shape lives with its transport.

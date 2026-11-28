@@ -24,7 +24,8 @@ Anything else is trivial: match repository style, and load nothing beyond the ca
 1. [Core Practices](./references/core.md), for who decides structure, the change map, and the universal gates. A coder building inside a change map it was given works from the card and skips this.
 2. Every branch matched below. Branches compose. Activating a branch does not load all of it; each index selects its own leaves.
 3. [Architecture Document](./references/architecture-document.md), only when the change writes or changes the project's architecture document.
-4. When designing a new project, before proposing any structure: 1 and 2 above, plus the layout its area branch owns. For a backend that is [Backend Project Layout](./references/areas/backend/project-layout.md).
+4. When designing a new project, before proposing any structure: 1 and 2 above, plus [Project Layout](./references/project-layout.md) and the layout its area branch owns. For a backend that is [Backend Project Layout](./references/areas/backend/project-layout.md).
+5. [What Breaks](./references/what-breaks.md), in any area, when the change adds or changes a component of a kind it lists, or code that does what one of its sections names.
 
 | Branch | Load when |
 | --- | --- |

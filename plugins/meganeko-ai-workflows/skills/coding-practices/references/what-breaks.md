@@ -40,6 +40,16 @@ Whoever writes the brief turns every line that applies into a requirement with i
 - Required input is missing or invalid: it exits nonzero and names what is wrong.
 - It is interrupted: it leaves nothing half done.
 
+## A Screen
+
+- The user repeats an action before the first has answered, such as a second click on submit: it runs once.
+- An answer arrives after a newer request was made: it is dropped, and the screen shows the newest.
+- The screen is left, or its window closes, while work runs: the work is cancelled or its result dropped, and nothing is written to a screen that is gone.
+- Work takes longer than a moment: the screen keeps answering input, and shows that the work runs.
+- A load is pending, fails, or comes back empty: the screen shows which, and a failure can be tried again.
+- A submission is refused: what the user entered stays, and the message names the field.
+- Text from outside the program is shown: it is shown as text, never run as markup or code.
+
 ## Text Built For Another Parser
 
 A URL, a connection string, a query, a command line, a path, a header.
