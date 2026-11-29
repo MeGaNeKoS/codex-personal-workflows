@@ -1,8 +1,8 @@
 # TypeScript Type Contract Tests
 
-Use this reference when correctness depends on static non-assignability, inference, schema-output relationships, or exhaustiveness.
+Use this reference when a test is asked for of static non-assignability, inference, a schema-output relationship, or exhaustiveness.
 
-Test the contract that runtime tests cannot prove:
+A type contract test proves what a runtime test cannot:
 
 - distinct domain-safe values are not mutually assignable and unchecked primitives cannot enter them;
 - generic calls infer the intended result and correlated callbacks retain their parameter relationship;

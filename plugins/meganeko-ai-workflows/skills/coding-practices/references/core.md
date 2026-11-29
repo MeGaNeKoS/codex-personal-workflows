@@ -41,7 +41,7 @@ Responsibility : which owner gains or loses behavior
 Dependency     : each edge added, removed, or relied on, its direction,
                  and any edge that must not be added
 Boundary       : where trust or representation changes, and who converts
-Seam           : the entry each changed behavior is tested through
+Seam           : the entry a caller reaches each changed behavior through
 Reuse          : the existing functions and types the change calls,
                  each with its file, and the library facility for
                  each standard job
@@ -71,7 +71,7 @@ The map uses four words in a fixed sense:
 - **Owner**: the one module or file that holds a responsibility. Every behavior has exactly one.
 - **Dependency**, or **edge**: one module importing or calling another. A third-party package the project installs is a library, and the map's Dependency line does not list it.
 - **Boundary**: a place where data changes trust or representation, such as a request body becoming a domain type, or a database row becoming an entity.
-- **Seam**: the place a behavior is tested from, which is the entry a caller of the program uses: a route, a command, a screen, a library's public function.
+- **Seam**: the entry a caller of the program reaches a behavior through: a route, a command, a screen, a library's public function. A test of the behavior goes through it.
 
 ## Universal Gates
 
@@ -83,7 +83,7 @@ Stop if a change requires any of these, and resolve it by asking, under Who Deci
 - **Lost domain-safe value.** A value that was validated or parsed into a domain type stays in that type through internal code. Convert it to a raw string, number, or map only at a boundary that needs the raw form. Decode where trust or representation changes, not where a directory is named `api`.
 - **Unjustified abstraction.** Add an interface, trait, or type parameter only when the code has two implementations today, when the allowed dependencies make a module declare what it needs instead of importing what provides it, when a test must replace an outside system, a clock, or a random source, or when one algorithm is reused over several types. Otherwise there is no abstraction.
 - **Hidden runtime service.** A database, a network client, a clock, a random source, or any other runtime service reaches the code that uses it as an explicit parameter or constructor field, wired in one place. Do not inject a pure deterministic helper for symmetry.
-- **Missing seam.** Each changed behavior has a test through the seam its change map names. A test of a private helper, or of one layer against a stand-in for the layer under it, checks the structure and passes while the behavior breaks. Add a compile-time test when the type system carries an invariant a runtime test cannot prove.
+- **Missing seam.** Each changed behavior has one entry a caller reaches it through, named in its change map. A test of it goes through that entry: a test of a private helper, or of one layer against a stand-in for the layer under it, checks the structure and passes while the behavior breaks.
 - **Silent failure.** Every error either propagates, or is handled with a stated reason and a structured log carrying context. `.ok()`, `unwrap_or_default()`, `let _ =`, an empty catch, or any other quiet fallback standing in for an error is not a substitute for handling it unless the design states why. A default in place of an error is never improvised.
 - **Implied state.** A thing that moves through stages, such as an order, a job, or a connection, has one state type with named values. One function owns the transitions: it takes the current state and what happened, and returns the next state or a refusal. No other code sets the state, and none works the stage out from a combination of fields, such as an empty timestamp beside a flag: two fields can disagree, one state value cannot. Code that branches on the state names every value, and an unknown value is an error, never a default branch that carries on. A wrong state the code cannot express needs no test to catch it.
 - **Hand-joined text.** Text another parser reads, such as a URL, a query, a file path, a command line, a header, or a row of an export, is built with that format's builder or escaper. A value joined in by hand changes what the text means the day it holds a separator, a quote, or a reserved character, and no test with ordinary values shows it.
@@ -98,8 +98,10 @@ If a change cannot proceed without violating a gate, report the structural confl
 - A function reworked end to end moves to its owner, with its tests and call sites, unless moving it drags private state out or forces visibility open. Then it stays, and the report says why.
 - Cohesion decides both ways: one function per file is as wrong as a huge file. A file holds one responsibility, usually several functions that change together.
 - Splitting or reorganizing code you were not already changing is a sweep. It waits for the user to ask: name it in your report and leave it. Extracting the function you were already changing is not a sweep.
+- A change adds a test only when the user, the ticket, or the brief asks for that test. It adds no other, and no code that only a test would call. Correct behavior comes from the plan, the types, and explicit state, never from a test that catches the defect afterward. A test that already exists and that the change reaches stays true: it changes with the behavior.
+- Whoever plans the work may propose a test through the entry to the user, in one line naming the behavior it runs, and writes it once the user approves it. A test below the entry is never proposed, and is written only when the user asks for it by name.
 - A test protects a behavior: something a caller of the program can observe. It goes through the entry that caller uses, such as a route, a command, a screen, or a library's public function, with the program built by the function its entry point calls and its own parts real, its data store included. A stand-in replaces only what the program does not own or control: an outside system, the clock, a random source. A behavior is tested once; the layers under the entry get no test of their own for it.
-- Two kinds of test sit below the entry. A pure rule with many cases, values in and a value out, gets a table test beside its code. A case no caller can cause through the entry, such as a write that fails midway, is tested at the function that owns the guarantee.
+- A test below the entry is one of two kinds: a table test beside the code of a pure rule with many cases, values in and a value out; or a test, at the function that owns the guarantee, of a case no caller can cause through the entry, such as a write that fails midway.
 - A test fails when the behavior it protects is removed. Write the test first, against a placeholder where the build needs one, and see it fail; then write the code until it passes. A test that passes before its code exists does not test it. Never break finished code to watch a test fail.
 - A test gives the same result on every run, alone or with the others: it builds the state it needs and relies on nothing another test left. Where it waits for something to happen, it waits for the event itself, under a limit that fails the test, and never sleeps for a fixed time and assumes the event happened. It releases what it opens on every exit, a failed assertion included.
 - Cases of one behavior that differ only in input and expected result are rows of one test, each row named for its case; positive and negative rows sit in separate tests, each in its own file. A case that needs its own setup or its own assertions is its own test.

@@ -20,4 +20,4 @@ The boundary adapter owns transport and cancellation mechanisms; this reference 
 
 **Also load:** [Boundaries](./boundaries.md) when state coordinates an external operation.
 
-Test transitions at the state owner, including stale-result, cancellation, retry, and synchronization cases. Test cross-owner workflows at the integration or browser seam.
+A test of transitions sits at the state owner and covers stale-result, cancellation, retry, and synchronization cases. A test of a cross-owner workflow sits at the integration or browser seam.

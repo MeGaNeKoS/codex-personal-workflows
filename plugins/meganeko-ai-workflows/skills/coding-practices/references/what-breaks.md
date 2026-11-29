@@ -2,7 +2,7 @@
 
 Load when a change adds or changes a component of a kind below, or code that does what a section names, and when writing its brief or reviewing it. Each line is a case the component survives.
 
-Whoever writes the brief turns every line that applies into a requirement with its test. Whoever builds covers every line that applies, asked or not, and names the test for each in the report. A line that does not apply is named as such, with the reason.
+Whoever writes the brief turns every line that applies into a requirement. Whoever builds handles every line that applies, asked or not, and names in the report the function that handles each. A line that does not apply is named as such, with the reason.
 
 ## A Server That Accepts Requests
 
@@ -11,7 +11,7 @@ Whoever writes the brief turns every line that applies into a requirement with i
 - A request is larger than allowed, by its declared length or as it streams: it is refused before it is read whole.
 - The process is told to stop: requests in flight finish within a bounded time, and what is left is cut.
 - Input the caller controls reaches a response, a log, or a metric label: its length and characters are bounded first.
-- Many requests arrive at once: shared state is safe, shown by the language's race checker where it has one.
+- Many requests arrive at once: shared state is safe. A test of it runs under the language's race checker where it has one.
 - Many costly requests arrive at once, such as password hashes: how many run at once is bounded, and the rest wait or are refused.
 - A caller probes for a hidden record, such as an account behind an address: a hit and a miss get the same answer in the same time.
 - A caller not signed in makes the server act on one target again and again, such as mailing an address: the action is bounded per target, not only per caller.

@@ -1,6 +1,6 @@
 # Backend Testing
 
-Load when planning or writing a backend test. [Core Practices](../../core.md) owns the rule: a behavior is tested once, through the entry a caller uses, with the program's own parts real. This reference owns what that means in a backend.
+Load when a backend test is asked for or proposed. [Core Practices](../../core.md) owns the rules: a test is written only when it is asked for, and it covers a behavior once, through the entry a caller uses, with the program's own parts real. This reference owns what that means in a backend.
 
 ## Through The Transport
 
@@ -11,9 +11,12 @@ Load when planning or writing a backend test. [Core Practices](../../core.md) ow
 
 ## Below The Transport
 
-- A pure rule with many cases, such as a price or a state transition, gets a table test beside its code.
-- A guarantee no request can trigger gets a test at the function that owns it: a write that fails midway, a row an older version wrote, a migration over existing data.
-- Nothing else. A service tested against a fake repository, and a repository tested apart from the route that uses it, test one behavior twice and the wiring between them never.
+A test below the transport is written only when the user asks for it by name, and it is one of two kinds.
+
+- A table test beside the code of a pure rule with many cases, such as a price or a state transition.
+- A test, at the function that owns it, of a guarantee no request can trigger: a write that fails midway, a row an older version wrote, a migration over existing data.
+
+Nothing else is tested there. A service tested against a fake repository, and a repository tested apart from the route that uses it, test one behavior twice and the wiring between them never.
 
 ## Applied
 

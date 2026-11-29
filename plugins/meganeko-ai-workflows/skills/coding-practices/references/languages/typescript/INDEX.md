@@ -10,7 +10,7 @@ Use this branch for TypeScript/JavaScript code in frontend or backend contexts, 
 | Finite internal variants, discriminated unions, or exhaustive behavior | [Closed States](./closed-states.md) |
 | `any`, assertions, direct casts, double casts, or external/framework typing gaps | [Casts And Escape Hatches](./casts-and-escape-hatches.md) |
 | Generic API relationships, constraints, or inference | [Generics](./generics.md) |
-| Static non-assignability, inference, schema-output, or exhaustiveness guarantees | [Type Contract Tests](./type-contract-tests.md) |
+| A requested test of a static non-assignability, inference, schema-output, or exhaustiveness guarantee | [Type Contract Tests](./type-contract-tests.md) |
 | File layout, `type` versus `interface`, barrels, strictness settings, or client responsibilities | [Module Shape](./module-shape.md) |
 
 ## Processing Order
@@ -21,7 +21,7 @@ Apply in this order; a later step never substitutes for an earlier one.
 2. Model finite internal behavior through Closed States, only after boundary validation established the variant.
 3. Use Casts And Escape Hatches only for a contained external typing limitation.
 4. Use Generics only when callers depend on a real relationship.
-5. Add Type Contract Tests for static guarantees runtime tests cannot prove.
+5. Use Type Contract Tests when a test of a static guarantee is asked for.
 
 ## Gates
 

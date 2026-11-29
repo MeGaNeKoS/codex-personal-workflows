@@ -115,12 +115,11 @@ func needsCharge(order Order) bool {
 1. a more precise name;
 2. a named constant instead of a literal;
 3. an extracted, named function for the confusing block;
-4. a type that makes the invariant explicit;
-5. a test, named for the rule, that fails when the rule is broken.
+4. a type that makes the invariant explicit.
 
 A reader trusts a name more than a comment, and a name cannot drift out of date.
 
-The cases that feel like exceptions are not. A quirk an external system forces goes in a function named for the quirk. An approach that was tried and broke, an invariant kept in another module, and a tuned constant each get a name or a test that says so.
+The cases that feel like exceptions are not. A quirk an external system forces goes in a function named for the quirk. An approach that was tried and broke, an invariant kept in another module, and a tuned constant each get a name that says so.
 
 ```ts
 // Wrong: restates the code.
@@ -131,11 +130,11 @@ counter += 1
 // number of minutes before the session expires
 const t = 30
 
-// Wrong: the reason lives in a comment, and nothing fails when someone "simplifies" the loop.
+// Wrong: the reason lives in a comment, which the next edit of the loop drops.
 // Not Promise.all: the storage provider rejects parallel part uploads to one key.
 for (const part of parts) await upload(part)
 
-// Right: the name states the constraint, and the test `provider rejects parallel part uploads` guards it.
+// Right: the name states the constraint.
 await uploadPartsOneAtATime(parts)
 ```
 

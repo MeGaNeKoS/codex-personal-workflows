@@ -17,7 +17,7 @@ This file owns the complete boundary type pipeline. Closed-state handling, gener
 - A generic schema helper must bind its result to the exact schema argument. Reject caller-selected APIs such as `parse<T>(schema, value): T` when `T` is not derived from `schema`.
 - Validation proves runtime shape and constraints. Canonicalization decides representation. Domain construction establishes the named invariant. Keep those steps explicit even when one library call implements more than one step.
 - Return failures through the repository's established result or exception contract. Do not convert validation failures into a partially typed value.
-- Test representative invalid input, canonicalization, and the established output contract at the boundary owner.
+- A test of the boundary sits at the boundary owner and covers representative invalid input, canonicalization, and the established output contract.
 
 ## Domain-Safe Values
 

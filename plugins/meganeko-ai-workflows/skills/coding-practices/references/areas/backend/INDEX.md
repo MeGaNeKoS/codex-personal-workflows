@@ -30,7 +30,7 @@ Also load the focused language references matching the implementation concerns. 
 - External representations are converted at the adapter that owns them. Domain-safe values remain intact through application, domain, and port contracts.
 - Mandatory dependencies are explicit, and long-lived concrete clients are constructed at a composition root rather than inside handlers or services.
 - Product errors are stable and transport-independent until a boundary maps them into the active protocol.
-- A behavior is tested through its transport, with the program wired as production wires it and its own store real.
+- A test of a behavior goes through its transport, with the program wired as production wires it and its own store real.
 
 These are routing gates. Focused references own the detailed backend architecture policy and must not be copied back into this index.
 
