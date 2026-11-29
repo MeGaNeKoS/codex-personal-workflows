@@ -19,7 +19,7 @@ Load before any code change and keep it in view. Load it again after a context s
 10. Write no comments. Only a directive a tool acts on, and a note on a measured speed optimization, stay. [Readability](./readability.md)
 11. An error propagates, or is handled with a stated reason and a log. No silent fallback, no discarded result, no empty handler. [Core Practices](./core.md)
 12. A clock, a database, a network client, or a random source arrives as a parameter. [Core Practices](./core.md)
-13. Never start a thread, a task, or a goroutine only to bound a call's time: pass the deadline to the call. Concurrent work you start or edit survives the cases [What Breaks](./what-breaks.md) lists for it.
+13. Concurrent work you start or edit survives the cases [What Breaks](./what-breaks.md) lists for it.
 14. Export only what another module uses. No `utils`, `helpers`, or `common`. [Core Practices](./core.md)
 15. State is explicit. A thing that moves through stages has one state type with named values, and one function that owns every transition and refuses the rest; no other code sets the state. Never work the stage out from a combination of fields. [Core Practices](./core.md)
 16. Text another parser reads, such as a URL, a query, a path, a command line, or a row of an export, is built with that format's builder or escaper. Never join a value into it by hand. [Core Practices](./core.md)

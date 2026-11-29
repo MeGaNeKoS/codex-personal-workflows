@@ -77,7 +77,7 @@ The map uses four words in a fixed sense:
 
 Stop if a change requires any of these, and resolve it by asking, under Who Decides. Do not pick an answer and move on.
 
-- **Undefined owner.** Every changed responsibility has exactly one named owner before editing. A new file inside an existing module, for a responsibility that module already has, needs no decision. A new module, or a responsibility moving to a module that did not have it, is an architecture decision.
+- **Undefined owner.** Every changed responsibility has exactly one named owner before editing.
 - **Forbidden dependency.** An edge the change map or the architecture document forbids stays forbidden however it is reached. A barrel, alias, callback, context, store, cast, or service locator does not make an inverted edge valid.
 - **Weak promotion.** Promotion is moving code out of the module that owns it into a shared one. Promote only when a second production caller, outside the module that owns the code, needs it today, and only to an owner the architecture names. A generic name, a repeated import, a large file, a test that calls it, or predicted reuse is not evidence.
 - **Lost domain-safe value.** A value that was validated or parsed into a domain type stays in that type through internal code. Convert it to a raw string, number, or map only at a boundary that needs the raw form. Decode where trust or representation changes, not where a directory is named `api`.
