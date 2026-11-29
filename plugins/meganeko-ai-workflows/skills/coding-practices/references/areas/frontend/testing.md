@@ -16,6 +16,6 @@ Use this reference when a frontend test is asked for, to select the seam it goes
 - Verify loading, empty, partial, stale, error, permission, disabled, and validation states that the changed workflow can reach.
 - Test public behavior rather than component internals, store implementation details, or private helper call order.
 - Use the active frontend-delivery workflow for responsive, visual, keyboard, focus, announcement, and browser-console evidence. This reference owns test seams, not visual standards.
-- Run the narrowest relevant tests during iteration, then the repository's required frontend typecheck, test, build, and browser verification gates before completion.
+- Before completion, run the repository's required frontend typecheck, build, and browser verification gates, and the tests the change can reach, as [Core Practices](../../core.md) says.
 
 **Also load for TypeScript:** [Type Contract Tests](../../languages/typescript/type-contract-tests.md) when correctness depends on non-assignability, inference, schema-output relationships, or exhaustiveness.

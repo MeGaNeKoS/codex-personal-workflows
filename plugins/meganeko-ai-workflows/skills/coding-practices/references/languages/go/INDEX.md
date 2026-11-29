@@ -21,7 +21,7 @@ Use this branch for Go code: error types, test seams, package layout, and domain
 - Keep DTO and model definitions in their own file once code outside the package uses them. Do not split tiny packages just to mirror a template.
 - Use constants for domain rules, protocol values, retry limits, timeout values, and validation bounds. Keep constants near the package that owns the rule.
 - Behavior tests are packages under `tests/<part>/` and see exported names only. `package main` cannot be imported, so `main` only calls the function that builds the program, exported from a package the architecture document names. A table test of an unexported rule is a `_test.go` file beside it. Coverage of code run from `tests/` needs `-coverpkg=./...`.
-- Every package under `tests/` imports the whole program, so name the parts the change reaches: `go test ./tests/<part>/...`, with `-run` naming the test while functions are being filled. An unchanged package prints `(cached)`; never pass `-count=1`, which turns the cache off. Pass `-race` once, in the run before the report.
+- Every package under `tests/` imports the whole program, so name the parts the change reaches: `go test ./tests/<part>/...`, with `-run` naming one test while it is being written. An unchanged package prints `(cached)`; never pass `-count=1`, which turns the cache off. Pass `-race` once, in the run before the report.
 - A test that is slow by design sits in a file that starts with `//go:build slow`. Only a run with `-tags slow` compiles it, so the task that changes its behavior runs it that way, by name.
 
 ```go

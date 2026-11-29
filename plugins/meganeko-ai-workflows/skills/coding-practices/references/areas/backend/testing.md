@@ -1,6 +1,6 @@
 # Backend Testing
 
-Load when a backend test is asked for or proposed. [Core Practices](../../core.md) owns the rules: a test is written only when it is asked for, and it covers a behavior once, through the entry a caller uses, with the program's own parts real. This reference owns what that means in a backend.
+Load when a backend test is asked for. [Core Practices](../../core.md) owns the rules: a test is written only when it is asked for, once the code it covers is complete, and it covers a behavior once, through the entry a caller uses, with the program's own parts real. This reference owns what that means in a backend.
 
 ## Through The Transport
 
