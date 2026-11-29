@@ -50,7 +50,6 @@ Note the pattern in the port/adapter pair: the port names the responsibility, th
 ```text
 OrderRepository            <- port, owned near the domain
 PostgresOrderRepository    <- adapter, in the repository layer
-InMemoryOrderRepository    <- test fake, same contract
 ```
 
 If you cannot name the adapter without the technology prefix, the port is probably leaking technology into its contract.

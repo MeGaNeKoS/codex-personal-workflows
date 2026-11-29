@@ -5,7 +5,7 @@ Use this branch for Go code: error types, test seams, package layout, and domain
 - Keep handlers thin and push orchestration into services/use cases.
 - Use handlers as controllers: read dependencies from the handler's constructor fields, call services, and return typed outputs and errors. Request context carries request-scoped values (deadline, trace, authenticated caller), never services.
 - Define interfaces at the consuming side when they represent real seams.
-- Use interfaces for repositories and outbound clients when tests or replacement require it. Go cannot monkey-patch ordinary function calls cleanly, so explicit interfaces and constructor injection are practical test seams.
+- A service declares what it needs from a store or an outbound client as an interface, because it imports neither layer. Tests run on the real store; a stand-in implements an interface only for an outside system, a clock, or a random source.
 - Use constructor injection for services.
 - A context has one package in each layer, and they share a name. Import each under an alias that names the layer, such as `billingservice` and `billingrepo`.
 - Return typed/domain errors where callers need to distinguish behavior.
@@ -21,7 +21,9 @@ Use this branch for Go code: error types, test seams, package layout, and domain
 - Keep DTO and model definitions in their own file once code outside the package uses them. Do not split tiny packages just to mirror a template.
 - Use constants for domain rules, protocol values, retry limits, timeout values, and validation bounds. Keep constants near the package that owns the rule.
 - Use table tests for behavior with clear input/output cases.
-- `go test` reruns only the packages whose inputs changed and prints the rest as `(cached)`, so a run over the changed packages and their importers costs what the change costs. Never pass `-count=1`: it turns the cache off. While filling functions, run the one package, with `-run` naming the test. Pass `-race` once, in the run before the report.
+- Behavior tests are packages under `tests/<part>/` and see exported names only. `package main` cannot be imported, so `main` only calls the function that builds the program, exported from a package the architecture document names. A table test of an unexported rule is a `_test.go` file beside it. Coverage of code run from `tests/` needs `-coverpkg=./...`.
+- Every package under `tests/` imports the whole program, so name the parts the change reaches: `go test ./tests/<part>/...`, with `-run` naming the test while functions are being filled. An unchanged package prints `(cached)`; never pass `-count=1`, which turns the cache off. Pass `-race` once, in the run before the report.
+- A test that is slow by design sits in a file that starts with `//go:build slow`. Only a run with `-tags slow` compiles it, so the task that changes its behavior runs it that way, by name.
 
 ```go
 // Wrong: both are strings, so a customer ID passes as an order ID.

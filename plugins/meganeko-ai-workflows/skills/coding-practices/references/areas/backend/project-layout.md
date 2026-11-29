@@ -18,7 +18,7 @@ The top-level code folders are the layers. Inside a layer, each context gets one
 | `infrastructure/<concern>` | configuration, connections, technology with no product knowledge | `pkg` |
 | `pkg/<concern>` | code with no product knowledge that several layers use, such as logging | nothing in the project |
 
-The entry point sits where the language starts a program, outside the layers. It imports every layer: it builds everything once and starts a transport. A service imports no other layer but `pkg`: it declares what it needs, and the entry point hands it the implementation. The reasons are in [Architecture And Dependencies](./architecture-and-dependencies.md), the wiring in [Composition And Lifecycle](./composition-and-lifecycle.md).
+The entry point sits where the language starts a program, outside the layers. It imports every layer: one function builds everything once, and the entry point calls it and starts a transport. The behavior tests in `tests/<context>` call the same function, so it sits where a test can import it. A service imports no other layer but `pkg`: it declares what it needs, and the entry point hands it the implementation. The reasons are in [Architecture And Dependencies](./architecture-and-dependencies.md), the wiring in [Composition And Lifecycle](./composition-and-lifecycle.md).
 
 Two context folders of one layer never import each other, except under `services`. Where one use case writes through several contexts in one transaction, the aggregator of the repository layer owns that transaction, as [Composition And Lifecycle](./composition-and-lifecycle.md) describes.
 

@@ -17,7 +17,7 @@ Select every row matched by the change. An explicit **Also load** instruction in
 | Backend files, modules, public roots, constants, responsibility-based splitting, or names | [Modules And Naming](./modules-and-naming.md) |
 | Product error shape, stable error codes, response formatting, or transport error mapping | [Errors And Responses](./errors-and-responses.md) |
 | A new table, index, or query; a database migration | [Schema And Migrations](./schema-and-migrations.md) |
-| Unit or integration responsibility, fakes, wiring tests, adapter tests, or migration compatibility | [Testing](./testing.md) |
+| What a test runs through, what it stands in for, a test below the transport, or migration compatibility | [Testing](./testing.md) |
 | A server, an outbound client, a store, a background job, a command, or work started alongside its caller is added or changed; writing its brief; reviewing it | [What Breaks](../../what-breaks.md) |
 
 Also load the focused language references matching the implementation concerns. The backend branch owns responsibility placement and dependency direction; the active language reference owns language-specific parsing, validation, construction, type, cast, and escape-hatch mechanics. Load the active framework/library reference for concrete runtime mapping and the active protocol reference for wire-specific contracts and behavior.
@@ -30,7 +30,7 @@ Also load the focused language references matching the implementation concerns. 
 - External representations are converted at the adapter that owns them. Domain-safe values remain intact through application, domain, and port contracts.
 - Mandatory dependencies are explicit, and long-lived concrete clients are constructed at a composition root rather than inside handlers or services.
 - Product errors are stable and transport-independent until a boundary maps them into the active protocol.
-- Tests must exercise the same ownership boundaries and replacement seams used by production code.
+- A behavior is tested through its transport, with the program wired as production wires it and its own store real.
 
 These are routing gates. Focused references own the detailed backend architecture policy and must not be copied back into this index.
 

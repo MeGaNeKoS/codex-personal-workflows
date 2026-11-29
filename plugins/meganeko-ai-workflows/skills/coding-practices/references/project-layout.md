@@ -8,7 +8,7 @@ Load when starting a new project, adding a top-level folder, or deciding which f
 - Code that adapts a framework, a transport, or a store holds no product rule. The rule lives with its owner, and the adapter calls it.
 - What lives as long as the program, such as a connection or a client, is built once, where the program starts, and handed to what needs it.
 - A new top-level folder, or a new part of the product, is an architecture decision: ask.
-- A folder that holds no product code, such as migrations or end to end tests, sits beside the code folders.
+- A folder that holds no product code sits beside the code folders: migrations, and `tests`, which holds the behavior tests in one folder per part of the product.
 
 ## The Language's Habit Does Not Replace It
 

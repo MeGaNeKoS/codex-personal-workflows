@@ -1,58 +1,43 @@
 # Backend Testing
 
-Use this reference to select backend test seams by production responsibility and boundary risk.
+Load when planning or writing a backend test. [Core Practices](../../core.md) owns the rule: a behavior is tested once, through the entry a caller uses, with the program's own parts real. This reference owns what that means in a backend.
 
-## Unit Seams
+## Through The Transport
 
-- Use unit tests for pure domain invariants and deterministic validation.
-- Test service and use-case orchestration with small fakes at repository, outbound, clock, identifier, authorization, and other real dependency seams.
-- Choose seams based on language constraints, risk, and clarity.
+- A use case is tested through the transport that triggers it: a request to its route, a message to its consumer, a run of its scheduled job. The test builds the program with the function the entry point calls, under a test configuration.
+- The program's own store is real: a test instance of the same engine, migrated by the program's own migrations, holding no rows another test left. One test then covers the query, the row mapping, and the transaction along with the rule.
+- The test asserts what the caller sees: the response, its error body, and what a later request returns. It reads the store directly only for a state no request shows.
+- A system the program does not own is replaced at the outbound client's transport, so the client's request building, decoding, time limit, and retry run for real. The clock and the source of identifiers are stand-ins the test controls.
 
-## Integration Seams
+## Below The Transport
 
-- Test transport, middleware, service, and composition wiring at an integration seam.
-- Test repository SQL behavior and persistence mapping with repository integration tests.
-- Test outbound request construction, dependency-failure normalization, retry behavior, and client configuration at the outbound boundary.
-- Test product-error mapping and protocol error-envelope behavior at the transport boundary.
-- Test migration compatibility when schemas, persisted representations, or startup migrations change.
+- A pure rule with many cases, such as a price or a state transition, gets a table test beside its code.
+- A guarantee no request can trigger gets a test at the function that owns it: a write that fails midway, a row an older version wrote, a migration over existing data.
+- Nothing else. A service tested against a fake repository, and a repository tested apart from the route that uses it, test one behavior twice and the wiring between them never.
 
-## Test Shape
+## Applied
 
-- Prefer small hand-written fakes when they clearly express the contract.
-- Avoid mock-heavy tests that only prove call order, private helper use, or other implementation details.
-- Control clocks, schedulers, network completions, and identifiers at their owning seams.
-- Test public behavior and observable outcomes rather than private structure.
-
-## Seam Selection, Applied
-
-Pick the seam from what could actually break:
-
-| Risk | Seam | Fakes |
+| Risk | Tested through | Stand-in |
 | --- | --- | --- |
-| Order total math is wrong | unit, domain | none |
-| A failed payment leaves a saved order | unit, service | fake repository + payment port |
-| SQL returns wrong rows or mapping loses a field | integration, repository | real database |
-| Retry fires twice on a 503 | integration, outbound | stubbed HTTP transport |
-| 404 body is not problem+json | integration, transport | fake service raising the product error |
-| Old rows fail to decode after a schema change | integration, migration | real database, seeded pre-change |
-
-### Test Shape, Applied
+| A refused payment leaves a saved order | the place order route | the payment system, refusing |
+| SQL returns wrong rows, or mapping loses a field | the route that reads them | none |
+| The 404 body is not problem+json | the route, asked for a missing record | none |
+| Two requests take the same slot | two requests at once to the route | none |
+| Retry fires twice on a 503 | the route that calls the system | the system's transport, answering 503 |
+| Order total math is wrong | a table test of the total rule | none |
+| Old rows fail to decode after a schema change | the store's read, over rows seeded in the old form | none |
 
 ```ts
 // Wrong: asserts call order and private structure. Passes while the product breaks.
 expect(repo.save).toHaveBeenCalledBefore(payments.charge)
 expect(service._buildRow).toHaveBeenCalled()
 
-// Right: asserts an observable outcome at the public seam.
-const result = await service.place(command)
-expect(result.ok).toBe(true)
-expect(await orders.findById(result.value.id)).toMatchObject({ status: 'paid' })
-
-// And the behavior that actually matters on failure:
-payments.failNext(new PaymentRejected())
-const failed = await service.place(command)
-expect(failed.error).toBeInstanceOf(PaymentRejected)
-expect(await orders.findById(command.id)).toBeUndefined()  // no partial write
+// Right: one request through the built program, asserting what the caller sees.
+payments.refuseNext()
+const placed = await app.request('/orders', { method: 'POST', body: JSON.stringify(order) })
+expect(placed.status).toBe(402)
+const fetched = await app.request(`/orders/${order.id}`)
+expect(fetched.status).toBe(404)
 ```
 
-The last assertion is the point: it tests the invariant (no orphaned order on payment failure), not the call sequence that currently implements it.
+The last assertion is the point: it tests the invariant, no saved order after a refused payment, not the call sequence that implements it today.
