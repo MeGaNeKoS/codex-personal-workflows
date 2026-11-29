@@ -9,6 +9,7 @@ Whoever writes the brief turns every line that applies into a requirement. Whoev
 - A handler crashes: the cause is logged and the server keeps serving. The request gets an error response when no output has started, and a response cut off, never finished as a success, when it has.
 - A client sends its headers or body slowly, or never finishes: the connection is cut after a bounded time.
 - A request is larger than allowed, by its declared length or as it streams: it is refused before it is read whole.
+- A request is refused: its log line carries the status the caller was answered with, and a refusal the server chose logs no error and no trace.
 - The process is told to stop: requests in flight finish within a bounded time, and what is left is cut.
 - Input the caller controls reaches a response, a log, or a metric label: its length and characters are bounded first.
 - Many requests arrive at once: shared state is safe. A test of it runs under the language's race checker where it has one.
