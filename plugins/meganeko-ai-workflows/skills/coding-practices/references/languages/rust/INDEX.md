@@ -16,3 +16,10 @@ Use this branch for Rust crates, async services, traits, ports/adapters, reposit
 - Domain modules stay free of web framework, RPC framework, database client, vendor SDK, and tracing types.
 - Untrusted input is validated at the boundary through `TryFrom`, `FromStr`, serde validation, or an explicit constructor.
 - Unchecked conversion helpers never substitute for that validation.
+
+## Build Loop
+
+- While writing, check only the crate you changed, `cargo check -p <crate>`, with incremental compilation on, as the dev profile has it by default. The workspace build, `cargo clippy --all-targets`, `cargo fmt`, and the tests run once, before the report.
+- In that run, apply `cargo fmt` and `cargo clippy --fix` first, then fix what is left; never rerun only to see them clean.
+- Before adding a variant to an enum other code matches on, list those matches with `rg` and change each in the same edit.
+- Never `cargo clean` or touch the source tree to force a rebuild. A stale build is a defect in the build setup: report it rather than work around it.
