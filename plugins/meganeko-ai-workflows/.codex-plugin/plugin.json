@@ -1,6 +1,6 @@
 {
   "name": "meganeko-ai-workflows",
-  "version": "0.3.0+codex.20261129175227",
+  "version": "0.3.0+codex.20261205214602",
   "description": "Portable agent workflow, context hygiene, coding, frontend design, API, and Git skills.",
   "author": {
     "name": "MeGaNeKo"
