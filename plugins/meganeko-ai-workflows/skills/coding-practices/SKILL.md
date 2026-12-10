@@ -1,6 +1,6 @@
 ---
 name: coding-practices
-description: Use before designing a new project or proposing a codebase structure, folder layout, module split, or architecture document, even when no code is written yet, and before writing, changing, refactoring, or reviewing code, however small. Naming, comments, control flow, and function shape apply to every code change, including a one line fix or a rename. For a change that crosses files or owners, introduces a contract or abstraction, or changes state, persistence, transport, framework, or domain behavior, it also covers who decides structure, ownership, dependency direction, boundaries, test seams, backend, frontend, and command line structure, and language, framework, and protocol rules. Use api for the HTTP error body (RFC 9457 problem+json) and its OpenAPI schema.
+description: Use before designing a new project or proposing a codebase structure, folder layout, module split, or architecture document, even when no code is written yet, and before writing, changing, refactoring, or reviewing code, however small. Naming, comments, control flow, and function shape apply to every code change, including a one line fix or a rename. For a change that crosses files or owners, introduces a contract or abstraction, or changes state, persistence, transport, framework, or domain behavior, it also covers who decides structure, ownership, dependency direction, boundaries, test seams, backend, frontend, and command line structure, build and gate pipelines, and language, framework, and protocol rules. Use api for the HTTP error body (RFC 9457 problem+json) and its OpenAPI schema.
 ---
 
 # Coding Practices
@@ -36,6 +36,7 @@ Anything else is trivial: match repository style, and load nothing beyond the ca
 | [Svelte](./references/frameworks/svelte/INDEX.md) · [React](./references/frameworks/react/INDEX.md) · [Tonic](./references/frameworks/tonic/INDEX.md) · [SQLx](./references/frameworks/sqlx/INDEX.md) | the framework being used |
 | [HTTP](./references/protocols/http/INDEX.md) · [gRPC](./references/protocols/grpc/INDEX.md) | the wire protocol being defined |
 | [Dependency Management](./references/dependency-management.md) | adding, replacing, or removing a third-party library that was approved |
+| [Build And Gate Pipeline](./references/build-pipeline.md) | a build script, a builder, a gate, a pipeline job, or a build cache |
 
 Load only a file that a routing table selects for your change, or one named after **Also load**. Any other link is a citation: open it only when you need the rule it points at.
 

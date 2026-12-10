@@ -62,6 +62,7 @@ A URL, a connection string, a query, a command line, a path, a header.
 The release of a transaction, a lock, a file, or a connection; a log line or a count for each call; the answer a caller waits for.
 
 - The code leaves by any exit, an error and a crash included: the duty still runs, registered once, before the code that can exit, in the construct the language runs on every exit, never once per exit path.
+- The run is cancelled from outside while a child it started, a process or a container, holds the duty: cancelling ends and removes the child, so nothing outlives the run holding its lock.
 
 ## Input Checked By A Library Call
 

@@ -23,3 +23,7 @@ Use this branch for Rust crates, async services, traits, ports/adapters, reposit
 - In that run, apply `cargo fmt` and `cargo clippy --fix` first, then fix what is left; never rerun only to see them clean.
 - Before adding a variant to an enum other code matches on, list those matches with `rg` and change each in the same edit.
 - Never `cargo clean` or touch the source tree to force a rebuild. A stale build is a defect in the build setup: report it rather than work around it.
+
+## Build Setup
+
+- A compiler cache set as `RUSTC_WRAPPER` is not assumed to store clippy's units for workspace crates: read its statistics after a lint run. Where it does not store them, the shared target directory is the lint cache, and keeping it fresh is what makes lint fast.
