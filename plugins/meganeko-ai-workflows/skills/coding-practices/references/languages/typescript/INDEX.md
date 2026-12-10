@@ -29,3 +29,4 @@ Apply in this order; a later step never substitutes for an earlier one.
 - No `any`, direct assertion, or double cast hides a boundary, product-model, or generic-relationship problem.
 - A declaration, generated interface, assertion, or `enum` does not validate runtime data.
 - When the correct contract requires a product or API decision, ask instead of encoding an assumption: the lead when you have one, the user when you do not.
+- Behavior tests are `tests/<part>/<area>_positive.test.ts` and `<area>_negative.test.ts`, `.tsx` where the test renders a component, as [Core Practices](../../core.md) places them, and the test runner's include pattern covers `tests/`. A table test of a pure rule is a `.test.ts` file beside it. Name the parts the change reaches: with Vitest, `vitest run tests/<part>`.

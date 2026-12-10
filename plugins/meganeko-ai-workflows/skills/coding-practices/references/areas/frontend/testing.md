@@ -1,6 +1,6 @@
 # Frontend Testing
 
-Use this reference when a frontend test is asked for, to select the seam it goes through. [Core Practices](../../core.md) owns when a test is written and the test file rule. Test placement follows repository convention, which decides the location only; test responsibility follows the production owner.
+Use this reference when a frontend test is asked for, to select the seam it goes through. [Core Practices](../../core.md) owns when a test is written and the test file rule. Test responsibility follows the production owner.
 
 | Changed responsibility | Primary evidence |
 | --- | --- |
