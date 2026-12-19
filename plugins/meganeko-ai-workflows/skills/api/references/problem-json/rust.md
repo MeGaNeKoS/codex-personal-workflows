@@ -13,13 +13,18 @@ Each new error category should define one `ErrorCode` constant. Each runtime
 error occurrence should instantiate `AppError` with an existing `ErrorCode`.
 Do not create a new code value for every occurrence.
 
-The blocks on this page use the `serde` crate with its `derive` feature and the `thiserror` crate.
+The blocks on this page use the `serde` crate with its `derive` feature, the `thiserror` crate, and the `percent-encoding` crate.
 
 Preferred shape:
 
 ```rust
 use serde::Serialize;
 use thiserror::Error;
+use percent_encoding::{utf8_percent_encode, AsciiSet, CONTROLS};
+
+const PATH_SEGMENT: &AsciiSet = &CONTROLS
+    .add(b' ').add(b'"').add(b'#').add(b'%').add(b'/').add(b'<')
+    .add(b'>').add(b'?').add(b'`').add(b'{').add(b'}');
 
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct ErrorCode {
@@ -151,7 +156,7 @@ impl AppError {
             title: self.code.title,
             status: self.code.status,
             detail: self.message.clone(),
-            instance: format!("/problems/{request_id}"),
+            instance: format!("/problems/{}", utf8_percent_encode(request_id, PATH_SEGMENT)),
             code: self.code.name,
             request_id: request_id.to_owned(),
             errors: self.field_errors.clone(),

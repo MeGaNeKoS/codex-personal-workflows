@@ -117,7 +117,7 @@ Any other error that is not a typed application error is logged with its cause a
 - Keep `type` and `code` stable.
 - Do not expose raw database errors, stack traces, tokens, secrets, or infrastructure details in `detail`.
 - Log internal causes server-side.
-- Generate or propagate a request ID for every problem response.
+- Generate a request ID at the boundary for every problem response. A caller's ID is kept only where it decodes as the ID type the boundary generates; otherwise the boundary generates one. The ID enters `instance` through the library's path segment encoder, never joined in.
 - Use `errors` for validation details.
 - Keep one formatter per HTTP boundary.
 - Do not manually assemble ad hoc JSON error bodies in individual handlers.

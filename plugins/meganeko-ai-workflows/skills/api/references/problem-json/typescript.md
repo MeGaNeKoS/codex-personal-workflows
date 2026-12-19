@@ -42,7 +42,7 @@ export abstract class BaseError extends Error {
       title: this.title,
       status: this.status,
       detail: this.message,
-      instance: `/problems/${requestId}`,
+      instance: `/problems/${encodeURIComponent(requestId)}`,
       code: this.code,
       request_id: requestId,
       errors: this.errors,

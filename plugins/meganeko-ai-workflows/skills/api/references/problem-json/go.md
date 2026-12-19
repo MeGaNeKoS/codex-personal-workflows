@@ -127,7 +127,7 @@ func (e *AppError) Format(requestID string) ProblemDetails {
         Title:     e.ProblemCode.Title,
         Status:    e.ProblemCode.Status,
         Detail:    e.Detail,
-        Instance:  "/problems/" + requestID,
+        Instance:  "/problems/" + url.PathEscape(requestID),
         Code:      e.ProblemCode.Code,
         RequestID: requestID,
         Errors:    fieldErrorsOrEmpty(e.FieldErrors),

@@ -6,6 +6,7 @@ Python can follow the [TypeScript class-inheritance model](./typescript.md) clos
 
 ```python
 from dataclasses import asdict, dataclass
+from urllib.parse import quote
 
 
 @dataclass(frozen=True)
@@ -32,7 +33,7 @@ class BaseError(Exception):
             "title": self.title,
             "status": self.status,
             "detail": self.detail,
-            "instance": f"/problems/{request_id}",
+            "instance": f"/problems/{quote(request_id, safe='')}",
             "code": self.code,
             "request_id": request_id,
             "errors": [asdict(error) for error in self.errors],
