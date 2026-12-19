@@ -36,7 +36,7 @@ Anything else is trivial: match repository style, and load nothing beyond the ca
 | [Svelte](./references/frameworks/svelte/INDEX.md) · [React](./references/frameworks/react/INDEX.md) · [Tonic](./references/frameworks/tonic/INDEX.md) · [SQLx](./references/frameworks/sqlx/INDEX.md) | the framework being used |
 | [HTTP](./references/protocols/http/INDEX.md) · [gRPC](./references/protocols/grpc/INDEX.md) | the wire protocol being defined |
 | [Dependency Management](./references/dependency-management.md) | adding, replacing, or removing a third-party library that was approved |
-| [Build And Gate Pipeline](./references/build-pipeline.md) | a build script, a builder, a gate, a pipeline job, or a build cache |
+| [Build And Gate Pipeline](./references/build-pipeline.md) | before the first build, lint, or test run in a project, by whoever runs it; a failed run to fix; a check script, a tool's config, a pipeline job, a builder, or a build cache |
 
 Load only a file that a routing table selects for your change, or one named after **Also load**. Any other link is a citation: open it only when you need the rule it points at.
 
