@@ -22,7 +22,7 @@ Load before any code change and keep it in view. Load it again after a context s
 13. What you build or edit survives every case [What Breaks](./what-breaks.md) lists for its kind of component, asked or not.
 14. Export only what another module uses. No `utils`, `helpers`, or `common`. [Core Practices](./core.md)
 15. State is explicit. A thing that moves through stages has one state type with named values, and one function that owns every transition and refuses the rest; no other code sets the state. Never work the stage out from a combination of fields. [Core Practices](./core.md)
-16. Text another parser reads, such as a URL, a query, a path, a command line, or a row of an export, is built with that format's builder or escaper. Never join a value into it by hand. [Core Practices](./core.md)
+16. A value is data, never code. It reaches a query, a command line, a URL, a path, markup, or any text another parser reads only through the carrier that keeps it apart, such as a bound parameter, an argument vector, a builder, or a typed node, the one your brief's Reuse line names. Never format, join, or replace it in, and never defend by rejecting or escaping characters. Before code that takes a value from outside the program, load [Secure Coding](./secure-coding.md) and keep every line that applies, asked or not.
 17. Write a rule, a message, or a conversion once, in the module that owns it. A second place that needs it calls the first. [Core Practices](./core.md)
 
 ## Tests

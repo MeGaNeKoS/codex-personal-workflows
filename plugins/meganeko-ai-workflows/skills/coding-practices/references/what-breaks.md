@@ -11,7 +11,7 @@ Whoever writes the brief turns every line that applies into a requirement. Whoev
 - A request is larger than allowed, by its declared length or as it streams: it is refused before it is read whole.
 - A request is refused: its log line carries the status the caller was answered with, and a refusal the server chose logs no error and no trace.
 - The process is told to stop: requests in flight finish within a bounded time, and what is left is cut.
-- Input the caller controls reaches a response, a log, or a metric label: its length and characters are bounded first.
+- Input the caller controls reaches a response, a log, or a metric label: its length is bounded first, and it goes in as data, through the carrier [Secure Coding](./secure-coding.md) names.
 - Many requests arrive at once: shared state is safe. A test of it runs under the language's race checker where it has one.
 - Many costly requests arrive at once, such as password hashes: how many run at once is bounded, and the rest wait or are refused.
 - A caller probes for a hidden record, such as an account behind an address: a hit and a miss get the same answer in the same time.
@@ -55,7 +55,7 @@ Whoever writes the brief turns every line that applies into a requirement. Whoev
 
 A URL, a connection string, a query, a command line, a path, a header.
 
-- A value holds the format's own separators or quotes: it goes in through the format's builder or escaper, never joined by hand, and reads back as the same value.
+- A value holds the format's own separators or quotes: it is carried as data, through the carrier [Secure Coding](./secure-coding.md) names for that format, and reads back as the same value.
 
 ## A Duty Owed On Every Exit
 

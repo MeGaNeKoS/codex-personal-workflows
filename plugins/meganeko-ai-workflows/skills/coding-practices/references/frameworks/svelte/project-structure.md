@@ -38,6 +38,7 @@ For each changed construct, load every policy owner linked by the matching row.
 - Use named `depends` keys and targeted `invalidate` when the changed workflow owns a specific data dependency. An indiscriminate refresh requires an explicit workflow reason.
 - Keep component-scoped styles with the component mechanism. Route resets, tokens, application-shell primitives, and typography through the repository's declared global style owner.
 - Resolve Svelte accessibility compiler diagnostics. Suppress one only when the accessibility contract is intentionally satisfied another way and the local rationale plus verification are recorded.
+- `{value}` shows a value as text. `{@html}` runs it as markup, so it takes only markup the program built, never a value from outside. [Secure Coding](../../secure-coding.md)
 
 ## Framework Dependency Mapping
 

@@ -16,6 +16,8 @@ Use this branch for Rust crates, async services, traits, ports/adapters, reposit
 - Domain modules stay free of web framework, RPC framework, database client, vendor SDK, and tracing types.
 - Untrusted input is validated at the boundary through `TryFrom`, `FromStr`, serde validation, or an explicit constructor.
 - Unchecked conversion helpers never substitute for that validation.
+- Carriers for [Secure Coding](../../secure-coding.md): SQL as a bind parameter, a command through `std::process::Command` and `arg` with no shell, a URL through the `url` crate's setters, a log value as a `tracing` field, a literal in a pattern through `regex::escape`. Never `format!`, `+`, or `replace` into such text.
+- A secret comes from the operating system's generator, is compared in constant time, and sits in a type whose `Debug` hides it, each through the crate the architecture document names.
 
 ## Build Loop
 

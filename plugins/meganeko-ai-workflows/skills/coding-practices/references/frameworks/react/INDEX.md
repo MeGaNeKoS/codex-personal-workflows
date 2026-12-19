@@ -38,6 +38,7 @@ For each changed construct, load every policy owner linked by the matching row.
 - A callback prop asks the state's owner for a change (`onRemove`). A child does not receive the setter of state it does not own.
 - Route files, layouts, and server components adapt framework inputs and compose owners. A filename does not authorize product logic in the route file.
 - External data is decoded at the boundary the frontend Boundaries reference names, and components receive typed, validated values.
+- JSX `{value}` shows a value as text. `dangerouslySetInnerHTML` runs it as markup, so it takes only markup the program built, never a value from outside. [Secure Coding](../../secure-coding.md)
 - Follow the repository's convention for component files. Where it has none, Naming And File Structure decides.
 
 ## Framework Dependency Mapping

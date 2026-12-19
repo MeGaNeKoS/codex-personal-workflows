@@ -26,6 +26,7 @@ Anything else is trivial: match repository style, and load nothing beyond the ca
 3. [Architecture Document](./references/architecture-document.md), only when the change writes or changes the project's architecture document.
 4. When designing a new project, before proposing any structure: 1 and 2 above, plus [Project Layout](./references/project-layout.md) and the layout its area branch owns. For a backend that is [Backend Project Layout](./references/areas/backend/project-layout.md).
 5. [What Breaks](./references/what-breaks.md), in any area, when the change adds or changes a component of a kind it lists, or code that does what one of its sections names.
+6. [Secure Coding](./references/secure-coding.md), in any area, when the change takes a value from outside the program, builds text another parser reads, or touches a path or URL a caller named, a parser of outside data, sign in, a permission, a secret, cryptography, randomness, or a library.
 
 | Branch | Load when |
 | --- | --- |

@@ -28,5 +28,7 @@ Apply in this order; a later step never substitutes for an earlier one.
 - Untrusted input is `unknown` until a runtime parser establishes its contract.
 - No `any`, direct assertion, or double cast hides a boundary, product-model, or generic-relationship problem.
 - A declaration, generated interface, assertion, or `enum` does not validate runtime data.
+- Carriers for [Secure Coding](../../secure-coding.md): SQL through the driver's parameter array or a tagged template that binds, a command through `execFile` or `spawn` with an argument array and no `shell`, a URL through `URL` and `URLSearchParams`, markup through the framework's text binding or `textContent`. Never an untagged template literal, `+`, or `replace` into such text, and never `innerHTML`, `eval`, or `new Function` on a value.
+- A token comes from `crypto.randomBytes`, `crypto.randomUUID`, or `crypto.getRandomValues`, never `Math.random`, and is compared with `crypto.timingSafeEqual`.
 - When the correct contract requires a product or API decision, ask instead of encoding an assumption: the lead when you have one, the user when you do not.
 - Behavior tests are `tests/<part>/<area>_positive.test.ts` and `<area>_negative.test.ts`, `.tsx` where the test renders a component, as [Core Practices](../../core.md) places them, and the test runner's include pattern covers `tests/`. A table test of a pure rule is a `.test.ts` file beside it. Name the parts the change reaches: with Vitest, `vitest run tests/<part>`.

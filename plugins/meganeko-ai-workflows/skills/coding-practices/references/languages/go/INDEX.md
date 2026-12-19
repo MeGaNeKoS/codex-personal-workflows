@@ -23,6 +23,8 @@ Use this branch for Go code: error types, test seams, package layout, and domain
 - Behavior tests are packages under `tests/<part>/` and see exported names only. `package main` cannot be imported, so `main` only calls the function that builds the program, exported from a package the architecture document names. A table test of an unexported rule is a `_test.go` file beside it. Coverage of code run from `tests/` needs `-coverpkg=./...`.
 - Every package under `tests/` imports the whole program, so name the parts the change reaches: `go test ./tests/<part>/...`, with `-run` naming one test while it is being written. An unchanged package prints `(cached)`; never pass `-count=1`, which turns the cache off. Pass `-race` once, in the run before the report.
 - A test that is slow by design sits in a file that starts with `//go:build slow`. Only a run with `-tags slow` compiles it, so the task that changes its behavior runs it that way, by name.
+- Carriers for [Secure Coding](../../secure-coding.md): SQL through placeholder arguments of `database/sql`, a command through `exec.Command` arguments with no shell, a URL through `net/url`, markup through `html/template`, a log value as a `log/slog` attribute, a literal in a pattern through `regexp.QuoteMeta`. Never `fmt.Sprintf`, `+`, or `strings.Replace` into such text.
+- A name from outside opens through `os.Root`. A secret or token comes from `crypto/rand` and is compared with `subtle.ConstantTimeCompare`.
 
 ```go
 // Wrong: both are strings, so a customer ID passes as an order ID.
