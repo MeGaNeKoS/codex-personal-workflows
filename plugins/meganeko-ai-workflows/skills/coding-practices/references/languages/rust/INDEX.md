@@ -9,6 +9,7 @@ Use this branch for Rust crates, async services, traits, ports/adapters, reposit
 | Trait seams, generic versus dynamic dispatch, service construction, module or `lib.rs` shape | [Service Shape](./service-shape.md) |
 | Newtypes, domain values, boundary parsing, validated constructors, error types, test fakes | [Values And Boundaries](./values-and-boundaries.md) |
 | Async runtime, task structure, cancellation, or concurrency | [Async](./async.md) |
+| Running, setting up, or auditing the checks: the commands of each tier, the crates a change reaches, the configs, the pipeline steps | [Checks](./checks.md) |
 
 ## Gates
 
@@ -21,11 +22,6 @@ Use this branch for Rust crates, async services, traits, ports/adapters, reposit
 
 ## Build Loop
 
-- While writing, check only the crate you changed, `cargo check -p <crate>`, with incremental compilation on, as the dev profile has it by default. The workspace build, `cargo clippy --all-targets`, `cargo fmt`, and the tests run once, before the report.
-- In that run, apply `cargo fmt` and `cargo clippy --fix` first, then fix what is left; never rerun only to see them clean.
+- The command for each tier is in [Checks](./checks.md): the crate's own check while writing, and one run of the rest before the report.
 - Before adding a variant to an enum other code matches on, list those matches with `rg` and change each in the same edit.
 - Never `cargo clean` or touch the source tree to force a rebuild. A stale build is a defect in the build setup: report it rather than work around it.
-
-## Build Setup
-
-- A compiler cache set as `RUSTC_WRAPPER` is not assumed to store clippy's units for workspace crates: read its statistics after a lint run. Where it does not store them, the shared target directory is the lint cache, and keeping it fresh is what makes lint fast.

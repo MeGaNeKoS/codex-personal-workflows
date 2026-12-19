@@ -26,8 +26,8 @@ One script is the only entry to the project's checks. A person, an agent, a hook
 - The changed files come from version control, measured from the merge base, with uncommitted and untracked files included. Which packages and tests they reach comes from the build tool's or the test runner's own dependency graph, never from a list kept in the script.
 - A scoped selection is trusted only after its file set matched a full run on the same tree. A selection that drops files is not used.
 - Where the change touches an input the selection cannot bound, such as the lockfile or the test runner's config, the default run still makes its format, lint, and type check, skips the tests, and prints that they wait for the full run. It neither fails for that nor widens itself to the whole suite.
-- The default run applies the formatter's and the linter's own fixes. The full run only checks and writes nothing.
-- Checks that do not depend on each other run side by side. Tests run in shards where the suite is large.
+- The default run applies the formatter's and the linter's own fixes. The full run only checks and writes nothing. So does the default run inside a pipeline, which it knows by the `CI` variable: there it uses the full run's checking commands over the changed files, because a fix nobody commits would let unformatted code pass.
+- Checks that do not depend on each other run side by side. Tests run in shards where the suite is large. The full run can be asked for in parts, its static checks or one part of its tests, so a pipeline gives each part a job.
 - Every tier runs the tools with the same flags, features, profile, and environment, read from each tool's config. One differing value rebuilds on every switch of tier.
 - Each step prints its name, its result, and its seconds, and the last line names the tier that ran. A scoped pass is never printed in the words of a full pass.
 - It exits 0 on a pass, 1 on a failed check, and 2 on wrong usage, with the usage text.
@@ -38,20 +38,26 @@ set -euo pipefail
 
 usage() {
     cat >&2 <<'TEXT'
-usage: check [types | full] [--base <revision>]
-  (no argument)  the change since <base>: format, lint, type check, related tests
-  types          the type check or compile of the changed packages, nothing else
-  full           the whole tree: every check, the build, every test
-  --base         the revision the change is measured from (default: origin/main)
+usage: check [types | full [static | tests <i>/<n>]] [--base <revision>]
+  (no argument)       the change since <base>: format, lint, type check, related tests
+  types               the type check or compile of the changed packages, nothing else
+  full                the whole tree: every check, the build, every test
+  full static         of the full run, only the format, lint, type check, and build
+  full tests <i>/<n>  of the full run, only part <i> of <n> of the tests
+  --base              the revision the change is measured from (default: origin/main)
 TEXT
     exit 2
 }
 
 tier=change
+part=all
+shard=1/1
 base=origin/main
 while [ "$#" -gt 0 ]; do
     case "$1" in
         types | full) tier="$1"; shift ;;
+        static) [ "$tier" = full ] || usage; part=static; shift ;;
+        tests) [ "$tier" = full ] && [ "$#" -ge 2 ] || usage; part=tests; shard="$2"; shift 2 ;;
         --base) [ "$#" -ge 2 ] || usage; base="$2"; shift 2 ;;
         *) usage ;;
     esac
@@ -72,52 +78,27 @@ side_by_side() {
 case "$tier" in
     types)  types_of_change ;;
     change) fix_format_and_lint_of_change && side_by_side types_of_change tests_of_change ;;
-    full)   side_by_side format_and_lint_all types_all build_all && tests_all ;;
+    full)
+        case "$part" in
+            static) side_by_side format_and_lint_all types_all build_all ;;
+            tests)  tests_all "$shard" ;;
+            all)    side_by_side format_and_lint_all types_all build_all && tests_all "$shard" ;;
+        esac ;;
 esac
-echo "check=$tier passed"
+if [ "$part" = all ]; then
+    echo "check=$tier passed"
+else
+    echo "check=$tier $part passed, one part of the full run"
+fi
 ```
 
-The step functions are the stack's commands, below. Each takes its files or packages from `changed_files`.
+The step functions are the stack's commands, from the language's Checks reference under Per Stack. Each takes its files or packages from `changed_files`, and `tests_all` takes the part it was asked for.
 
 ## Per Stack
 
-`<changed>` is the changed files of that language, `<package>` a package or crate that holds one, and `<part>` a part of the product under `tests/`.
+The commands of each tier, how the reach of a change is computed, the keys of each config, the steps the pipeline leaves to the stack, and a checklist to audit a setup against are in the language's branch.
 
-### TypeScript, With Svelte Or React
-
-| Tier | Commands |
-| --- | --- |
-| Per change | `tsc --noEmit -p <package>`; in a Svelte project `svelte-check --tsconfig ./tsconfig.json --incremental`, which checks the whole project and reuses its disk cache |
-| Before a commit | `biome check --write <changed>`, or the project's linter and formatter over the same files; the type check above; `vitest related --run <changed>`, with the changed test files named beside it |
-| Full | `biome ci . --error-on-warnings`; the type check; the production build; `vitest run` |
-
-### Go
-
-| Tier | Commands |
-| --- | --- |
-| Per change | `go build ./<package>/...` and `go vet ./<package>/...` |
-| Before a commit | `gofmt -l -w <changed>`; `go vet` over the changed packages; `go test` over the changed packages and `./tests/<part>/...` for each part the change reaches |
-| Full | `gofmt -l .`, failing when it prints a file; `go vet ./...`; `go build ./...`; `go test -race ./...`, and again with `-tags slow` |
-
-`go test` keeps a passed package's result and prints `(cached)` for it, so never pass `-count=1`.
-
-### Rust
-
-| Tier | Commands |
-| --- | --- |
-| Per change | `cargo check -p <package>` |
-| Before a commit | `cargo fmt -p <package>`; `cargo clippy --fix -p <package>`, then `cargo clippy -p <package> --all-targets -- -D warnings`; `cargo test -p <package>` for each changed crate and each workspace crate that depends on one |
-| Full | `cargo fmt --all --check`; `cargo clippy --workspace --all-targets -- -D warnings`; `cargo test --workspace` |
-
-### Python
-
-| Tier | Commands |
-| --- | --- |
-| Per change | the project's type checker on the package, such as `mypy <package>`, and `ruff check <changed>` |
-| Before a commit | `ruff format <changed>`; `ruff check --fix <changed>`; the type checker on the package; `pytest tests/<part>` for each part the change reaches |
-| Full | `ruff format --check .`; `ruff check .`; the type checker over the whole tree; `pytest` |
-
-`pytest --lf` reruns only the tests that failed in the last run.
+**Also load:** the Checks reference of each language the project's checks cover: [Rust](./languages/rust/checks.md), [Go](./languages/go/checks.md), [Python](./languages/python/checks.md), [TypeScript](./languages/typescript/checks.md), which also covers Svelte and React.
 
 ## Configs
 
@@ -137,6 +118,61 @@ The step functions are the stack's commands, below. Each takes its files or pack
 - A job restores the dependency cache by lockfile hash and the build cache by content, and saves them only when they changed.
 - A result is recorded against the commit it ran on. A commit with a passing record of a tier is not run again for that tier.
 - A release build runs only on the release path, never on every run.
+
+On GitHub Actions that is one workflow. The steps marked for the stack are in the language's Checks reference.
+
+```yaml
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  change:
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_type == 'branch')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # the stack's setup and cache steps
+      - run: ./check --base "$BASE"
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+
+  static:
+    if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # the stack's setup and cache steps
+      - run: ./check full static
+
+  tests:
+    needs: static
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      # the stack's setup and cache steps
+      - run: ./check full tests ${{ matrix.part }}/3
+```
+
+- `fetch-depth: 0` brings the history the merge base is found in. The default depth of 1 has no base, and a selection made without one covers nothing or everything.
+- On a change request the base is the target branch. On a push to the main branch it is the commit the branch pointed at before the push.
+- Only a change request cancels a run that a newer push replaced. A push to the main branch is measured from the commit before it, so a cancelled run there would leave that push unchecked.
+- The full run has no trigger but a manual start and a release tag. `tests` waits for `static`, so the cheap checks fail first, and is skipped when `static` is.
+- The matrix length is the number of machines the tests are spread over. A suite one machine finishes in the time a job takes to start needs a single `./check full` job and no matrix. Inside each machine the workers still come from its core count.
 
 ## One Shared Cache
 
