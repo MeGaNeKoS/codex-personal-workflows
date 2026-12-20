@@ -41,7 +41,7 @@ Include default, hover, focus-visible, active/selected, disabled, busy, validati
 
 ## Interactions and Outcomes
 
-For every actionable control and gesture, specify pointer/touch, keyboard, focus entry, visible feedback, state transition, outcome, cancellation, retry, confirmation, undo, debounce/throttle, and failure behavior. Define escape, outside click, close buttons, disabled/busy behavior, and focus return.
+For every actionable control and gesture, specify pointer/touch, keyboard, focus entry, visible feedback, state transition, outcome, cancellation, retry, confirmation, undo, debounce/throttle, and failure behavior. Define escape, outside click, close buttons, disabled/busy behavior, and focus return. For every input, record the chosen control and why (job, data type, frequency, whether choices are known, risk), its pointer path, its keyboard path, and any typed precision path, following [UI patterns](../../coding-practices/references/areas/frontend/ui-patterns.md).
 
 | Trigger/control | Pointer/touch | Keyboard | State transition and outcome | Cancel/retry/dismiss/focus |
 | --- | --- | --- | --- | --- |
@@ -89,4 +89,4 @@ Record the exact revision, environment, viewports, inputs, flags, permissions, f
 | Dismiss/cancel/retry/focus return | Pointer and keyboard | | | | |
 | Reduced motion | Supported runtime | | | | |
 
-Acceptance fails for overlap, clipping, unintended overflow, layout shift, incorrect scroll ownership, broken focus/dismissal/return, acting disabled or busy controls, unusable system states, or motion that ignores reduced-motion settings. Record unresolved failures as **Unknown** only with the concrete blocker and evidence needed.
+Acceptance fails for overlap, clipping, unintended overflow, layout shift, incorrect scroll ownership, broken focus/dismissal/return, acting disabled or busy controls, unusable system states, a control that does nothing, a message standing in for behavior, or motion that ignores reduced-motion settings. Record unresolved failures as **Unknown** only with the concrete blocker and evidence needed.
