@@ -40,6 +40,15 @@ Right: font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem)
 - Active, focus, disabled, selected, and destructive states stay unambiguous and accessible: each reads differently from rest and from the others, without relying on color alone. Semantics are owned by [Accessibility](./accessibility-diagnostics.md).
 - When the fix is styling, keep the available actions and their order.
 
+## Page Composition
+
+- Start from one continuous work surface. Build hierarchy first with whitespace, alignment, type size and weight, and subtle tonal steps, before adding borders or containers.
+- A chart, a table, a toolbar, a title, and a selected-item inspector do not each need their own card or thick border. Separate regions with spacing, and use one restrained divider where a boundary is needed.
+- Group commands with spacing. Keep secondary actions quiet. Give primary actions, editable controls, selection, focus, and important state the contrast they need.
+- Do not fix blockiness by rounding every rectangle, flattening necessary input affordances, shrinking hit targets, or washing out text.
+- When restyling, keep each command's meaning, availability, and order.
+- Keep the product's own identity, built from general principles. Do not imitate another product's UI.
+
 ## Relationship To Design Work
 
 This reference owns the structural rules a change must satisfy. Product framing, interaction design, visual identity, and runtime visual verification belong to the active frontend-delivery workflow. When the two disagree on a factual claim about current behavior, resolve it through source, configuration, tests, or runtime rather than preference.
