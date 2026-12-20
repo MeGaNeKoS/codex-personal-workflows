@@ -22,7 +22,9 @@ Right: font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem)
 
 ## Density And Hierarchy
 
+- Start from what the operator is trying to do: remove what does not serve that task, then group and place what remains by workflow order and information priority.
 - Match visual density to the task and audience. Operational interfaces stay dense, scannable, and predictable.
+- Keep the user's place: when a panel, drawer, or result opens, the element that owns scrolling stays obvious and the content behind it stays reachable.
 - Use restrained color and reserve strong color for status, risk, and action.
 - Keep typography hierarchy clear without oversized headings inside compact UI.
 - Avoid nested cards, decorative background effects, and marketing-style composition inside task surfaces.

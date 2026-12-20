@@ -6,16 +6,21 @@ Use when a change adds or alters interaction states, forms and mutations, or tab
 
 - Show loading, refreshing, empty, no-results, failed, retryable, permission denied, unavailable, not configured, disabled with reason, validation failed, stale data, partial data, and pending mutation states close to affected content.
 - Do not rely on toast-only feedback for important outcomes.
-- Keep disabled states understandable when the reason affects user action.
+- Keep disabled states understandable when the reason affects user action: name the reason beside the control.
 - Preserve layout stability when entering loading or error states.
+- Keep the user's context through cancel, failure, and retry: the screen, scroll position, and entered input stay where they were, and the recovery action sits beside the failure.
 
 ## Forms And Mutations
 
+- Choose each input by the job, the data type, how often the field is used, whether its choices are known, and the risk of a wrong value. When the choices are known, show them.
+- The pointer path completes the common task on its own, with an equivalent keyboard path. Typing is for original content or optional precision; never make the user recall syntax, IDs, units, or conversions.
+- Pick the control by data type: a stepper or picker for quantities and dates, a searchable list for many values, checkboxes for several, radios for one, and a toggle for a state that takes effect at once.
+- Offer sensible editable defaults, then recent and preset choices. Example: a time range offers "Last 15 minutes" as one click, a custom duration is a quantity plus a unit, and a fixed range is a calendar plus start and end times.
+- Put expert syntax and paste behind progressive disclosure. Never offer two inputs for the same value.
 - Make validation specific and field-level where possible.
 - Preserve user input after failed submission.
 - Separate validation errors from permission, conflict, and server failures.
-- Confirm destructive, irreversible, security-sensitive, or audit-sensitive actions.
-- Explain consequences before confirmation.
+- Give an action with consequences an explicit verb ("Delete report", not "OK"), and pair it with a confirmation that states the consequence or with an undo. Confirm destructive, irreversible, security-sensitive, or audit-sensitive actions.
 - Keep submit buttons stable during loading; do not shift layout when showing errors.
 
 ## Tables And Data Views
@@ -34,10 +39,4 @@ Accessibility rules are owned by [Accessibility](./accessibility-diagnostics.md)
 
 ## Verification
 
-- Run the app locally when possible.
-- Inspect with browser snapshots or screenshots.
-- Check at least one desktop and one narrow/mobile viewport.
-- Verify no console errors.
-- Verify keyboard focus for new interactive controls.
-- Verify text does not overflow or overlap.
-- Verify loading, empty, and error states if they were touched.
+- The runtime walk, with its viewports, pointer and keyboard passes, console check, overflow check, and loading, empty, and error states, is owned by the [frontend-delivery workflow](../../../../frontend-delivery/SKILL.md). Every state the change touches appears on screen in that walk.
