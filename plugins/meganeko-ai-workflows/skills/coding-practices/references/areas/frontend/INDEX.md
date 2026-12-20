@@ -18,7 +18,7 @@ Use this branch for frontend product design, UI implementation, responsive behav
 | Splitting one owner across modules | [Responsibility Splits](./responsibility-splits.md) |
 | Interaction states, forms, mutations, tables, data views | [UI Patterns](./ui-patterns.md) |
 | Styling mechanism, global versus scoped, utility extraction | [Styling](./styling.md) |
-| Layout structure, sizing, density, responsive composition | [Visual Quality](./visual-quality.md) |
+| Layout structure, sizing, density, control and menu treatment, responsive composition | [Visual Quality](./visual-quality.md) |
 | Controls, color semantics, focus, dialogs, app shell | [Accessibility](./accessibility-diagnostics.md) |
 | Test responsibility or verification seam | [Testing](./testing.md) |
 | A screen, a client of an outside system, or work started alongside its caller is added or changed; writing its brief; reviewing it | [What Breaks](../../what-breaks.md) |

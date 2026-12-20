@@ -27,8 +27,18 @@ Right: font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem)
 - Keep the user's place: when a panel, drawer, or result opens, the element that owns scrolling stays obvious and the content behind it stays reachable.
 - Use restrained color and reserve strong color for status, risk, and action.
 - Keep typography hierarchy clear without oversized headings inside compact UI.
-- Avoid nested cards, decorative background effects, and marketing-style composition inside task surfaces.
+- Avoid a box around every element, repeated cards, nested cards, chrome inside chrome, decorative background effects, and marketing-style composition inside task surfaces.
 - Use icons for recognizable actions, and labels when ambiguity would slow users down.
+
+## Controls, Menus, And Surfaces
+
+- A control's visual treatment comes from its role and context, not its HTML tag. A form control, a tab, a list row, a menu command, and a primary action may all be buttons in markup; none of them shares one blanket button look.
+- Rank actions explicitly: one primary action per surface carries the strongest weight; secondary, quiet, and contextual actions drop fill, outline, and weight in turn.
+- Avoid stacked call-to-action buttons, and unneeded visual weight in menus, tables, dialogs, toolbars, and dense panels.
+- A menu is one surface of plain, aligned rows: regular-weight text, consistent spacing, a restrained border and elevation, and a separator only between meaningful groups.
+- A menu row is highlighted on hover or keyboard focus. It has no persistent fill, border, shadow, rounded-button shape, or heavy weight of its own.
+- Active, focus, disabled, selected, and destructive states stay unambiguous and accessible: each reads differently from rest and from the others, without relying on color alone. Semantics are owned by [Accessibility](./accessibility-diagnostics.md).
+- When the fix is styling, keep the available actions and their order.
 
 ## Relationship To Design Work
 
