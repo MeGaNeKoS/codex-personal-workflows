@@ -1,6 +1,6 @@
 # Frontend UI Patterns
 
-Use when a change adds or alters interaction states, forms and mutations, or tables and other data views.
+Use when a change adds or alters interaction states, popups and anything else that opens, forms and mutations, or tables and other data views.
 
 ## Interaction States
 
@@ -9,6 +9,14 @@ Use when a change adds or alters interaction states, forms and mutations, or tab
 - Keep disabled states understandable when the reason affects user action: name the reason beside the control.
 - Preserve layout stability when entering loading or error states.
 - Keep the user's context through cancel, failure, and retry: the screen, scroll position, and entered input stay where they were, and the recovery action sits beside the failure.
+
+## Popups And Anything That Opens
+
+Covers menus, dropdowns, tooltips, popovers, dialogs, drawers, and side panels.
+
+- The first painted frame has the final place and size. Show and place it in the same task. When a script places it after an asynchronous event, such as `toggle`, keep it `visibility: hidden` until it is placed.
+- Content that loads after opening changes nothing about the frame: give the popup a fixed height with its own scroll area, or reserve the final height from the start.
+- Reduced motion means no transition: `transition: none`, `animation-duration: 0s`, `animation-delay: 0s`. Never a tiny duration such as `0.01ms`. The initial `transition-property` is `all`, so any duration above zero on `*` also animates `left` and `top`, and a popup placed by script is painted at the top left corner for one frame.
 
 ## Forms And Mutations
 

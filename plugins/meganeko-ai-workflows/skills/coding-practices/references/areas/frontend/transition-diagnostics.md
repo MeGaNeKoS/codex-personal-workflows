@@ -1,6 +1,6 @@
 # Frontend Transition Diagnostics
 
-Use this before changing animation or transition code when the user reports movement, collapse/expand, drawer, sidebar, panel, hover motion, jank, or timing weirdness.
+Use this before changing animation or transition code when the user reports movement, flicker, a popup that jumps, collapse/expand, drawer, sidebar, panel, hover motion, jank, or timing weirdness.
 
 ## 1. Diagnose Motion Across Time
 
@@ -44,6 +44,13 @@ For user-visible motion complaints, prefer high-frequency geometry sampling over
 
 Sample visible descendants, not only parent boxes. Include text labels, icons, and hidden/collapsed children because a parent can animate smoothly while a child reflows, jumps rows, changes line boxes, or snaps its width/height.
 
+Reproduce it in the reporter's conditions before looking for a cause:
+- real pointer input (CDP `Input.dispatchMouseEvent`, or the driver's own mouse), because `element.click()` skips hover, tooltips, and focus changes
+- `prefers-reduced-motion` both ways, because a test browser usually has motion on while the reporter's system may have it off
+- a visible browser when a headless one does not show it
+
+In the bad frame, read the inline style, the computed style, and `element.getAnimations()`. An inline `left` that differs from the computed one means a transition is running on position.
+
 ## 4. Slow Motion When Needed
 
 If the motion is hard to inspect, temporarily slow transitions in the browser or dev-only CSS. Slow every element that participates in the motion, including the real transition owner, parents that change layout variables, and descendants that animate inside it.
@@ -79,7 +86,8 @@ Look for:
 - clipped content flashing during collapse/expand
 - multiple properties fighting each other
 - transitions running on first render or refresh unintentionally
-- missing or incorrect `prefers-reduced-motion` handling
+- missing or incorrect `prefers-reduced-motion` handling, such as a global `transition-duration: 0.01ms` instead of `transition: none`
+- a popup, menu, or tooltip painted at the top left corner, or at a first size, before its final place
 - text reflowing into a different grid/flex row before opacity or width finishes
 - non-animatable state changes such as `display`, grid placement, `justify-items`, or `auto` to numeric size changes
 - correct start/end states with an incoherent intermediate path
@@ -106,6 +114,6 @@ After editing, verify:
 - during-transition state, by sampling or slowed motion
 - end state
 - adjacent state, such as expanded after collapsed or hover after default
-- `prefers-reduced-motion` behavior when relevant
+- the same samples with `prefers-reduced-motion` on and off
 
 For issues the user noticed visually, report what was sampled and at what effective rate. If the verification used only a low-frame-rate capture, state that limitation instead of treating it as conclusive.

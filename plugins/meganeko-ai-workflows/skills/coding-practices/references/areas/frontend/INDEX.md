@@ -16,7 +16,7 @@ Use this branch for frontend product design, UI implementation, responsive behav
 | Moving a responsibility to a broader owner | [Promotion](./promotion.md) |
 | Filenames, directories, path qualifiers | [Naming And File Structure](./naming-and-file-structure.md) |
 | Splitting one owner across modules | [Responsibility Splits](./responsibility-splits.md) |
-| Interaction states, forms, mutations, tables, data views | [UI Patterns](./ui-patterns.md) |
+| Interaction states, popups, forms, mutations, tables, data views | [UI Patterns](./ui-patterns.md) |
 | Styling mechanism, global versus scoped, utility extraction | [Styling](./styling.md) |
 | Layout structure, sizing, density, control and menu treatment, responsive composition | [Visual Quality](./visual-quality.md) |
 | Controls, color semantics, focus, dialogs, app shell | [Accessibility](./accessibility-diagnostics.md) |
@@ -28,7 +28,7 @@ Reported problems, before editing:
 | Symptom | Load |
 | --- | --- |
 | Overlap, overflow, alignment, sizing, visual weirdness | [Layout Diagnostics](./layout-diagnostics.md) |
-| Animation, transition, collapse/expand, drawer, jank | [Transition Diagnostics](./transition-diagnostics.md) |
+| Animation, transition, flicker, a popup that jumps, collapse/expand, drawer, jank | [Transition Diagnostics](./transition-diagnostics.md) |
 
 ## Gates
 
