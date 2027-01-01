@@ -1,0 +1,4 @@
+interface:
+  display_name: "Behavior Cases"
+  short_description: "A checklist of everything a program must do, kept as data"
+  default_prompt: "Use $behavior-cases to write, check, or complete this behavior list and map it to tests."
