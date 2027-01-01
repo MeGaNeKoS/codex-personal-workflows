@@ -3,8 +3,8 @@
 One runner reads every case. It holds the meaning of each word once, so a hundred cases with one state share one setup.
 
 - **Setup:** one function for each word of `given` and `as`. It brings the state about through the program's own operations where it can.
-- **Request:** built from the contract, with a valid value for each input, then the classes of `with` put in.
-- **Comparison:** one function for each form of the answer. A value the runner cannot compare is an error of the runner, never a pass.
+- **Call:** built from the contract, with a valid value for each input, then the classes of `with` put in.
+- **Comparison:** the contract's `seen_as` for the result, and one function for each form of a field. A value the runner cannot compare is an error of the runner, never a pass.
 - **Result:** `passed`, `failed`, `error`, or `not_runnable` with the word that has no setup. Report all four. `not_runnable` is never left out of a total.
 
 ## The runner is tested first

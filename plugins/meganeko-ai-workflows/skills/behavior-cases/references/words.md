@@ -5,6 +5,7 @@ The list is `words.jsonl`. Each entry has a dimension, a word, and a meaning in 
 ```json
 {"dimension": "given.room", "word": "booked_same_hour", "meaning": "another booking holds the room for at least part of the asked time"}
 {"dimension": "given.room", "word": "free", "meaning": "no booking holds the room at the asked time", "default": true}
+{"dimension": "as", "word": "allowed", "meaning": "holds the right the operation needs", "default": true}
 {"dimension": "as", "word": "no_right", "meaning": "signed in without the right the operation needs"}
 {"dimension": "with.*", "word": "at_max", "meaning": "the largest value the contract accepts"}
 {"dimension": "with.*", "word": "over_max", "meaning": "the smallest value above the largest accepted one"}
@@ -12,9 +13,9 @@ The list is `words.jsonl`. Each entry has a dimension, a word, and a meaning in 
 
 ## Where words come from
 
-1. The contract gives operations, inputs, enumeration values, answer fields, and error codes. A program reads them out; nobody types them.
+1. The contract file gives operations, inputs, results, and fields. Where a schema exists, a program reads them out.
 2. The type and bounds of an input give its classes: omitted, empty, at the smallest and largest accepted value, one step outside each, wrong type, each enumeration value, an unknown value.
-3. The permission model gives the words of `as`.
+3. The permission model, where there is one, gives the words of `as`.
 4. The states of each stored thing, and what can happen to a dependency (down, slow, full, restarted), give the words of `given`.
 
 ## Rules

@@ -2,7 +2,7 @@
 
 ## Order
 
-1. Read the contract into lists: operations, inputs with their bounds, answer fields, error codes, rights.
+1. Read the contract into lists: operations, inputs with their bounds, results, fields, and rights where there are any.
 2. Convert about 50 rows from different areas by hand. The word list and the forms grow from these.
 3. Set up the files of `files.md` and run its check program. Add one check of your own for the move: every number, code, and name of the source row is found again in its cases.
 4. Give three workers the same 30 rows. Where their records differ, the rule is unclear: mend the rule, not the records. Go on when they agree.

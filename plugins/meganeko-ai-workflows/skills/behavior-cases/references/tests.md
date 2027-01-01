@@ -25,7 +25,7 @@ A name that fits is a candidate, never proof. Read the body. It shows the case w
 ## Writing
 
 - Cases that differ only in class and answer become rows of one table test. It runs every row and fails once with all the failures. Each case still has its own line in the map.
-- A refusal test changes one thing from a request that a positive test of the same operation shows accepted. Otherwise the refusal may have another cause.
+- A refusal test changes one thing from a call that a positive test of the same operation shows accepted. Otherwise the refusal may have another cause.
 - Write the value a case depends on in the test, even where the shared default holds the same one.
 - Before writing, follow the test through the code and say what it would see with the behavior gone. Where that equals what it sees with the behavior there, it proves nothing.
 - Write about 20 cases of an area, run them, mend the pattern, then write the rest. A mistake in a pattern is repeated in every case made from it.
@@ -33,8 +33,8 @@ A name that fits is a candidate, never proof. Read the body. It shows the case w
 
 ## Sharing the work
 
-One area has one writer and its own files. Rules that hold for many operations, such as rights, page sizes, and missing things, are one family that one writer covers across all operations. Read one mapped case in 20 against its test before accepting a writer's map.
+One area has one writer and its own files. Rules that hold for many operations, such as rights, limits, and missing things, are one family that one writer covers across all operations. Read one mapped case in 20 against its test before accepting a writer's map.
 
 ## Keeping it true
 
-A change of behavior changes its case, its test, and its map line together. A fault found outside the list adds the missing case first, then its test. Run the check of `files.md` with the names of the passed tests after each full run: a renamed or removed test shows up as a case that is not covered.
+While the user keeps the list in use, a change of behavior changes its case, its test, and its map line together. A fault found outside the list adds the missing case first, then its test. Run the check of `files.md` with the names of the passed tests after each full run: a renamed or removed test shows up as a case that is not covered.

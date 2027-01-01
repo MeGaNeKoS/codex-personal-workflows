@@ -19,7 +19,7 @@ plugins/meganeko-ai-workflows/
 | --- | --- |
 | `coding-practices` | Implementation architecture, ownership, dependency seams, testing strategy. Routes to area, language, framework, and protocol references. |
 | `api` | RFC 9457 `application/problem+json` error responses for HTTP APIs: error codes, the boundary formatter, and the OpenAPI error schema. |
-| `behavior-cases` | A list of everything a program must do, as data: case format, word list, gaps, the map from cases to tests, and a check program. |
+| `behavior-cases` | On request only. A list of everything a program of any kind must do, as data: case format, word list, gaps, the map from cases to tests, and a check program. |
 | `git-command` | Staging, commits, conventional subjects, history edits, safety. |
 | `frontend-delivery` | Frontend research, planning, implementation, and runtime verification under an evidence contract. |
 | `agent-workflow` | Goal mode, delegation, and context hygiene, written provider neutral. |

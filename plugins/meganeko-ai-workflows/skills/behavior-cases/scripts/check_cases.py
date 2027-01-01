@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 CASE_MEMBERS = {"id", "do", "as", "given", "with", "expect", "after", "sample", "source", "path", "step"}
-EXPECT_MEMBERS = {"status", "code", "body", "headers", "outcome", "seen", "absent_anywhere", "within"}
+EXPECT_MEMBERS = {"result", "outcome", "fields", "seen", "absent_anywhere", "within"}
 VALUE_FORMS = {
     "contains", "absent", "count", "min", "max", "order", "unchanged",
     "same_as", "not_same_as", "later_than", "absent_anywhere", "within",
@@ -14,8 +14,6 @@ VALUE_FORMS = {
 OUTCOMES = {"ok", "refused"}
 STATES_NAMING_A_RUN = ("test", "installed_run")
 MAP_STATES = (*STATES_NAMING_A_RUN, "defect", "wrong_case", "not_testable")
-DEFAULT_CALLER = "required"
-FIRST_ERROR_STATUS = 400
 ANY_INPUT = "with.*"
 
 
@@ -57,6 +55,15 @@ def read_words(path):
     return words
 
 
+def read_operations(path):
+    operations = json.loads(path.read_text(encoding="utf-8"))["operations"]
+    for name, operation in operations.items():
+        for result, entry in operation.get("results", {}).items():
+            if entry.get("outcome") not in OUTCOMES:
+                raise SystemExit(f"{path}: {name}: {result} needs an outcome of {sorted(OUTCOMES)}")
+    return operations
+
+
 def read_map(folder):
     rows = []
     for path in sorted(folder.glob("*.tsv")):
@@ -70,12 +77,11 @@ def read_map(folder):
     return rows
 
 
-def is_refusal(expect):
-    return (
-        expect.get("outcome") == "refused"
-        or "code" in expect
-        or expect.get("status", 0) >= FIRST_ERROR_STATUS
-    )
+def outcome_of(case, operation):
+    expect = case.get("expect", {})
+    if "result" in expect:
+        return operation.get("results", {}).get(expect["result"], {}).get("outcome")
+    return expect.get("outcome")
 
 
 def shape_errors(case):
@@ -92,9 +98,7 @@ def shape_errors(case):
     if not isinstance(expect, dict):
         yield "expect is an object"
         return
-    if type(expect.get("status", 0)) is not int:
-        yield "status is a number"
-    for name, kind in (("code", str), ("outcome", str), ("body", dict), ("headers", dict)):
+    for name, kind in (("result", str), ("outcome", str), ("fields", dict)):
         if name in expect and not isinstance(expect[name], kind):
             yield f"expect {name} has the wrong type"
 
@@ -115,9 +119,11 @@ def form_errors(case):
         yield f"unknown member of expect {sorted(unknown_answers)}"
     if "outcome" in expect and expect["outcome"] not in OUTCOMES:
         yield f"outcome is one of {sorted(OUTCOMES)}"
-    for name, value in expect.get("body", {}).items():
+    if "outcome" in expect and "result" in expect:
+        yield "result already says the outcome"
+    for name, value in expect.get("fields", {}).items():
         if isinstance(value, dict) and not set(value) <= VALUE_FORMS:
-            yield f"body {name} has an unknown form {sorted(set(value) - VALUE_FORMS)}"
+            yield f"field {name} has an unknown form {sorted(set(value) - VALUE_FORMS)}"
 
 
 def word_errors(case, words):
@@ -142,16 +148,13 @@ def contract_errors(case, operations):
         if name not in operation.get("inputs", {}):
             yield f"{case['do']} has no input {name}"
     expect = case.get("expect", {})
-    code, codes = expect.get("code"), operation.get("codes", {})
-    if code and code not in codes:
-        yield f"{case['do']} does not publish the code {code}"
-    elif code and expect.get("status", codes[code]) != codes[code]:
-        yield f"{code} is published with {codes[code]}"
-    if is_refusal(expect):
-        return
-    for name in expect.get("body", {}):
-        if name.split(".")[0] not in operation.get("fields", []):
-            yield f"{case['do']} does not publish the field {name}"
+    results = operation.get("results", {})
+    if "result" in expect and expect["result"] not in results:
+        yield f"{case['do']} has no result {expect['result']}"
+    known_fields = {*operation.get("fields", []), *results.get(expect.get("result"), {}).get("fields", [])}
+    for name in expect.get("fields", {}):
+        if name.split(".")[0] not in known_fields:
+            yield f"{case['do']} has no field {name}"
 
 
 def split_by_shape(cases):
@@ -182,15 +185,15 @@ def situation_key(case):
     return json.dumps(deciding_members, sort_keys=True)
 
 
-def literal_answers(case):
+def literal_answers(case, operations):
     expect = case.get("expect", {})
-    answers = {name: expect[name] for name in ("status", "code") if name in expect}
-    if {"status", "code", "outcome"} & expect.keys():
-        answers["outcome"] = "refused" if is_refusal(expect) else "ok"
-    for member in ("body", "headers"):
-        for name, value in expect.get(member, {}).items():
-            if not isinstance(value, dict) and value != "present":
-                answers[f"{member}.{name}"] = value
+    answers = {"result": expect["result"]} if "result" in expect else {}
+    outcome = outcome_of(case, operations.get(case["do"], {}))
+    if outcome:
+        answers["outcome"] = outcome
+    for name, value in expect.get("fields", {}).items():
+        if not isinstance(value, dict) and value != "present":
+            answers[name] = value
     return answers
 
 
@@ -205,10 +208,10 @@ def result_key(case):
     return situation_key(case) + json.dumps([case.get("expect"), case.get("after")], sort_keys=True)
 
 
-def clashing_answers(group):
+def clashing_answers(group, operations):
     values = defaultdict(set)
     for case in group:
-        for name, value in literal_answers(case).items():
+        for name, value in literal_answers(case, operations).items():
             values[name].add(json.dumps(value, sort_keys=True))
     return sorted(name for name, found in values.items() if len(found) > 1)
 
@@ -221,34 +224,35 @@ def find_doubles(cases):
     return [join_ids(group) for group in group_by(cases, result_key)]
 
 
-def find_contradictions(cases):
+def find_contradictions(cases, operations):
     return [
         f"{join_ids(group)}: differ in {', '.join(clashes)}"
         for group in group_by(cases, situation_key)
-        if (clashes := clashing_answers(group))
+        if (clashes := clashing_answers(group, operations))
     ]
 
 
-def operation_gaps(operation, cases):
-    if all(is_refusal(case.get("expect", {})) for case in cases):
+def operation_gaps(operation, cases, default_caller):
+    if all(outcome_of(case, operation) == "refused" for case in cases):
         yield "no case of success"
-    callers = {case.get("as", DEFAULT_CALLER) for case in cases}
+    callers = {case.get("as", default_caller) for case in cases}
     yield from (f"caller {word}" for word in operation.get("callers", []) if word not in callers)
-    codes = {case.get("expect", {}).get("code") for case in cases}
-    yield from (f"code {code}" for code in operation.get("codes", {}) if code not in codes)
+    results = {case.get("expect", {}).get("result") for case in cases}
+    yield from (f"result {name}" for name in operation.get("results", {}) if name not in results)
     used_classes = {pair for case in cases for pair in case.get("with", {}).items()}
     for name, classes in operation.get("inputs", {}).items():
         yield from (f"{name} {word}" for word in classes if (name, word) not in used_classes)
 
 
-def find_gaps(cases, operations):
+def find_gaps(cases, operations, words):
+    default_caller = next((word for dimension, word in words.defaults if dimension == "as"), None)
     by_operation = defaultdict(list)
     for case in cases:
         by_operation[case["do"]].append(case)
     return [
         f"{name}: {gap}"
         for name, operation in sorted(operations.items())
-        for gap in operation_gaps(operation, by_operation[name])
+        for gap in operation_gaps(operation, by_operation[name], default_caller)
     ]
 
 
@@ -295,7 +299,7 @@ def parse_arguments():
 def main():
     arguments = parse_arguments()
     folder = arguments.folder
-    operations = json.loads((folder / "contract.json").read_text(encoding="utf-8"))["operations"]
+    operations = read_operations(folder / "contract.json")
     words = read_words(folder / "words.jsonl")
     cases = [case for path in sorted((folder / "cases").rglob("*.jsonl")) for case in read_json_lines(path)]
     rows = read_map(folder / "map")
@@ -306,11 +310,11 @@ def main():
     well_formed, errors = split_by_shape(cases)
     case_ids = {case["id"] for case in cases if isinstance(case.get("id"), str)}
     errors += find_case_errors(well_formed, words, operations) + find_map_errors(rows, case_ids)
-    doubles, contradictions = find_doubles(well_formed), find_contradictions(well_formed)
+    doubles, contradictions = find_doubles(well_formed), find_contradictions(well_formed, operations)
     print_section("errors", errors)
     print_section("doubles", doubles)
     print_section("contradictions", contradictions)
-    print_section("gaps", find_gaps(well_formed, operations))
+    print_section("gaps", find_gaps(well_formed, operations, words))
     print("\n".join(count_states(rows, case_ids, passed_tests)))
     return 1 if errors or doubles or contradictions else 0
 
